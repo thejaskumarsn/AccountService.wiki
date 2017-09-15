@@ -30,15 +30,51 @@ Please put your work on github or bitbucket.
 
 This is a maven based standalone application which exposes API's for account related transactions. The accounts model is kept simple and also the logic for transactions. The application runs on Jetty which is internal and has in-memory map for holding data. 
 
-There are 5 REST API's exposed as below:
+**There are 5 REST API's exposed as below:**
 1. AddAccount - This is for creating a new account.
 2. GetAllAccounts - This returns a list of all the accounts.
 3. GetAccount - Returns a single account based on customer name.
 4. GetAmount - Returns the account balance for a customer.
 5. Transfer Amount - Transfers amount from one account to another.
 
-To run the application execute the JAR in the target folder:
+**To run the application execute the JAR in the target folder:**
 java -jar AccountService-0.0.1-SNAPSHOT.jar
 
-This starts up the application and is ready to accept the requests. 
-The services can be invoked as below:
+This starts up the application running on port 8080 and is ready to accept the requests. The base URI will be: 
+
+http://localhost:8080
+
+
+The services can be invoked using any REST client or using PostMan. The URL and the request parameters are:
+
+**AddAccount:**
+URL: http://localhost:8080/account/addAccount
+POST request object:
+{
+  "accountName": "Rob",
+  "accountBalance": 10000
+}
+Response: If the account is successfully created then a HTTP code 200 is sent with response body: 'Account Created'. If the account exists, the the body says that the 'Account exists'.
+
+**GetAllAccounts:**
+URL: http://localhost:8080/account/getAllAccounts
+GET request
+Response: Returns a list of accounts. If no account exists then an empty list.
+
+**GetAccount:**
+URL: http://localhost:8080/account/getAccount
+GET request
+Response: Returns account details for the customer name. If no account exists then an empty list.
+
+**AddAccount:**
+URL: http://localhost:8080/account/addAccount
+POST request object:
+{
+  "fromAccountName": "Kumar2",
+  "toAccountName": "Kumar1",
+  "amount": 500
+}
+Response: If insufficient balance then it is sent back in response body.
+
+There are JUnit test cases written using rest assure for testing the amount transfer.
+
