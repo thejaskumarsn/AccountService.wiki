@@ -1,6 +1,6 @@
-Welcome to the AccountService wiki!
+# Welcome to the AccountService wiki!
 
-This is a Java/Scala Test for Revolut. The test states as below:
+## # This is a Java/Scala Test for Revolut. The test states as below:
 
 Design and implement a RESTful API (including data model and the backing implementation) for money
 transfers between internal users/accounts.
@@ -17,3 +17,28 @@ Implicit requirements:
 1 ­ the code produced by you is expected to be of good quality.
 2 ­ there are no detailed requirements, use common sense.
 Please put your work on github or bitbucket.
+
+## Solution:
+
+### The API is designed using the below technologies:
+
+* Maven
+* Java 8
+* Jersey REST
+* Jetty
+* Rest-assured
+
+This is a maven based standalone application which exposes API's for account related transactions. The accounts model is kept simple and also the logic for transactions. The application runs on Jetty which is internal and has in-memory map for holding data. 
+
+There are 5 REST API's exposed as below:
+1. AddAccount - This is for creating a new account.
+2. GetAllAccounts - This returns a list of all the accounts.
+3. GetAccount - Returns a single account based on customer name.
+4. GetAmount - Returns the account balance for a customer.
+5. Transfer Amount - Transfers amount from one account to another.
+
+To run the application execute the JAR in the target folder:
+java -jar AccountService-0.0.1-SNAPSHOT.jar
+
+This starts up the application and is ready to accept the requests. 
+The services can be invoked as below:
